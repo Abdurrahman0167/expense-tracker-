@@ -6,8 +6,18 @@ const select = document.querySelector(".transition-form__select");
 const button = document.querySelector(".transition-form__submit");
 const balanceBox = document.querySelector(".balance");
 const historyBox = document.querySelector(".history");
-const balanceSumm = document.querySelector('.balance__summ')
-const transactionsArr = [];
+const balanceSumm = document.querySelector(".balance__summ");
+const transactions = [];
 let totalSumm = 0;
 
+function createTransaction(inputName, inputSumm, select) {
+  let operation = {
+    name: inputName.value,
+    summ: inputSumm.value,
+    type: select.value,
+  };
+
+  if (inputName.value == "" || inputSumm.value == "") return;
+  transactions.push(operation)
+}
 
