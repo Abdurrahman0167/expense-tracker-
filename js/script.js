@@ -4,39 +4,22 @@ const inputName = document.querySelector(".transition-form__name");
 const inputSumm = document.querySelector(".transition-form__summ");
 const select = document.querySelector(".transition-form__select");
 const button = document.querySelector(".transition-form__submit");
-const summBox = document.querySelector(".balance");
+const balanceBox = document.querySelector(".balance");
 const historyBox = document.querySelector(".history");
-const actualSumm = 0;
+const balanceSumm = document.querySelector('.balance__summ')
 const transactionsArr = [];
+let totalSumm = 0;
 
-function renderSumm(actualSumm) {
-  let sum = document.createElement("p");
-  sum.textContent = actualSumm + "₽";
-  summBox.append(sum);
-}
-
-renderSumm(actualSumm);
-
-function createTransaction(inputName, inputSumm) {
-  let name = inputName.value.trim();
+function renderSumm(totalSumm, balanceSumm, transaction) {
   let amount = Number(inputSumm.value);
-  let transaction = {
-    name: name,
-    summ: amount,
-    transactionType: select.value,
-  };
+  totalSumm = 0; 
 
-  if (transaction.name == "" || transaction.name == 0 && transaction.summ == ''  || transaction.summ == 0) {
-    alert("Кажется, вы забыли написать название или сумму");
-    return
+  if(transaction.transactionType == 'income'){
+    totalSumm += amount
+    balanceSumm.textContent = totalSumm + 'p'
+  }else {
+      totalSumm -= amount
+    balanceSumm.textContent = totalSumm + 'p'
   }
 
-  transactionsArr.push(transaction);
-
-  inputName.value = ''
-  inputSumm.value = ''
 }
-
-button.addEventListener("click", () => {
-  createTransaction(inputName, inputSumm);
-});
