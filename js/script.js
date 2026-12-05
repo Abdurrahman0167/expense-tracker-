@@ -9,6 +9,8 @@ const historyBox = document.querySelector(".history");
 const balanceSumm = document.querySelector(".balance__summ");
 const transactions = [];
 let totalSumm = 0;
+let income = 0;
+let expense = 0;
 
 function createTransaction(inputName, inputSumm, select) {
   let operation = {
@@ -17,18 +19,18 @@ function createTransaction(inputName, inputSumm, select) {
     type: select.value,
   };
 
-  if (inputName.value == "" || inputSumm.value == ""){
-    alert('заполните форму')
-    return
+  if (inputName.value == "" || inputSumm.value == "") {
+    alert("заполните форму");
+    return;
   }
-  transactions.push(operation)
+  transactions.push(operation);
 
-  inputName.value = ''
-  inputSumm.value = ''
+  inputName.value = "";
+  inputSumm.value = "";
 }
 
-button.addEventListener('click', () => { 
-  createTransaction(inputName, inputSumm, select)
+button.addEventListener("click", () => {
+  createTransaction(inputName, inputSumm, select);
 
-  console.log (transactions)
-})
+  console.log(transactions);
+});
