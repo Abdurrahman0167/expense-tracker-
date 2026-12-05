@@ -17,7 +17,18 @@ function createTransaction(inputName, inputSumm, select) {
     type: select.value,
   };
 
-  if (inputName.value == "" || inputSumm.value == "") return;
+  if (inputName.value == "" || inputSumm.value == ""){
+    alert('заполните форму')
+    return
+  }
   transactions.push(operation)
+
+  inputName.value = ''
+  inputSumm.value = ''
 }
 
+button.addEventListener('click', () => { 
+  createTransaction(inputName, inputSumm, select)
+
+  console.log (transactions)
+})
