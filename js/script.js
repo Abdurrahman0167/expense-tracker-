@@ -29,8 +29,23 @@ function createTransaction(inputName, inputSumm, select) {
   inputSumm.value = "";
 }
 
+function calculateTotal(transactions, type) {
+  return transactions.reduce((acc, item) => {
+    if (item.type === type) {
+      return acc + Number(item.summ);
+    }
+    return acc;
+  }, 0);
+}
+
 button.addEventListener("click", () => {
   createTransaction(inputName, inputSumm, select);
 
+  income = calculateTotal(transactions, "income");
+  expense = calculateTotal(transactions, "expense");
+
   console.log(transactions);
+
+  console.log(income);
+  console.log(expense);
 });
