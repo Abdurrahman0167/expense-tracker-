@@ -38,14 +38,20 @@ function calculateTotal(transactions, type) {
   }, 0);
 }
 
+function updateBalance(income, expense) {
+  let result = income - expense;
+  return result;
+}
+
 button.addEventListener("click", () => {
   createTransaction(inputName, inputSumm, select);
 
   income = calculateTotal(transactions, "income");
   expense = calculateTotal(transactions, "expense");
+  totalSumm = updateBalance(income, expense, totalSumm);
 
   console.log(transactions);
-
-  console.log(income);
-  console.log(expense);
+  console.log(`income ${income}`);
+  console.log(`expense ${expense}`);
+  console.log(`totalSumm ${totalSumm}`);
 });
