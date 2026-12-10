@@ -4,7 +4,6 @@ const inputName = document.querySelector(".transition-form__name");
 const inputSumm = document.querySelector(".transition-form__summ");
 const select = document.querySelector(".transition-form__select");
 const button = document.querySelector(".transition-form__submit");
-const balanceBox = document.querySelector(".balance");
 const incomeBox = document.querySelector(".stat-item__value_income");
 const expenseBox = document.querySelector(".stat-item__value_expense");
 const historyBox = document.querySelector(".history");
