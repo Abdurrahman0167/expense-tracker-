@@ -5,12 +5,11 @@ const inputSumm = document.querySelector(".transition-form__summ");
 const select = document.querySelector(".transition-form__select");
 const button = document.querySelector(".transition-form__submit");
 const balanceBox = document.querySelector(".balance");
+const incomeBox = document.querySelector(".stat-item__value_income");
+const expenseBox = document.querySelector(".stat-item__value_expense");
 const historyBox = document.querySelector(".history");
 const balanceSumm = document.querySelector(".balance__summ");
 const transactions = [];
-let totalSumm = 0;
-let income = 0;
-let expense = 0;
 
 function createTransaction(inputName, inputSumm, select) {
   let operation = {
@@ -43,12 +42,24 @@ function updateBalance(income, expense) {
   return result;
 }
 
+function renderMoney(income, expense, totalSumm) {
+  balanceSumm.innerHTML = totalSumm;
+  incomeBox.innerHTML = income;
+  expenseBox.innerHTML = expense;
+}
+
 button.addEventListener("click", () => {
+  let income = 0;
+  let expense = 0;
+  let totalSumm = 0;
+
   createTransaction(inputName, inputSumm, select);
 
   income = calculateTotal(transactions, "income");
   expense = calculateTotal(transactions, "expense");
   totalSumm = updateBalance(income, expense, totalSumm);
+
+  renderMoney(income, expense, totalSumm);
 
   console.log(transactions);
   console.log(`income ${income}`);
