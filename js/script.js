@@ -56,10 +56,18 @@ function renderHistory(historyBox, transactions) {
     let historyName = document.createElement("p");
     let historySumm = document.createElement("p");
     let historyType = document.createElement("p");
+    let deliteHistory = document.createElement('button')
+    let buttonText = document.createElement('p')
 
     historyName.textContent = item.name;
     historySumm.textContent = item.summ;
+    buttonText.textContent = '-'
+
+    deliteHistory.classList.add('transition-form__submit')
     historyItem.classList.add('history-item')
+    buttonText.classList.add('sumbmit-text')
+
+    deliteHistory.append(buttonText)
 
     if (item.type == "income") {
       historyType.textContent = "получено";
@@ -69,7 +77,7 @@ function renderHistory(historyBox, transactions) {
       historyItem.classList.add("red");
     }
 
-    historyItem.append(historyName, historySumm, historyType);
+    historyItem.append(historyName, historySumm, historyType, deliteHistory);
     historyBox.append(historyItem);
   });
 }
