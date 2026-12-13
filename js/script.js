@@ -47,6 +47,33 @@ function renderMoney(income, expense, totalSumm) {
   expenseBox.innerHTML = expense;
 }
 
+function renderHistory(historyBox, transactions) {
+  historyBox.innerHTML = "";
+
+  transactions.forEach((item) => {
+    let historyItem = document.createElement("div");
+
+    let historyName = document.createElement("p");
+    let historySumm = document.createElement("p");
+    let historyType = document.createElement("p");
+
+    historyName.textContent = item.name;
+    historySumm.textContent = item.summ;
+    historyItem.classList.add('history-item')
+
+    if (item.type == "income") {
+      historyType.textContent = "получено";
+      historyItem.classList.add("green");
+    } else {
+      historyType.textContent = "потрачено";
+      historyItem.classList.add("red");
+    }
+
+    historyItem.append(historyName, historySumm, historyType);
+    historyBox.append(historyItem);
+  });
+}
+
 button.addEventListener("click", () => {
   let income = 0;
   let expense = 0;
@@ -59,7 +86,8 @@ button.addEventListener("click", () => {
   totalSumm = updateBalance(income, expense, totalSumm);
 
   renderMoney(income, expense, totalSumm);
-
+  renderHistory(historyBox, transactions);
+  
   console.log(transactions);
   console.log(`income ${income}`);
   console.log(`expense ${expense}`);
