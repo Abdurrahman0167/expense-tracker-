@@ -12,6 +12,7 @@ const transactions = [];
 
 function createTransaction(inputName, inputSumm, select) {
   let operation = {
+    id: Date.now(),
     name: inputName.value,
     summ: inputSumm.value,
     type: select.value,
