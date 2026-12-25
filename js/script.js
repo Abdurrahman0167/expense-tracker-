@@ -9,6 +9,7 @@ const expenseBox = document.querySelector(".stat-item__value_expense");
 const historyBox = document.querySelector(".history");
 const balanceSumm = document.querySelector(".balance__summ");
 const transactions = [];
+let test = "hello";
 
 function createTransaction(inputName, inputSumm, select) {
   let operation = {
@@ -57,18 +58,20 @@ function renderHistory(historyBox, transactions) {
     let historyName = document.createElement("p");
     let historySumm = document.createElement("p");
     let historyType = document.createElement("p");
-    let deliteHistory = document.createElement('button')
-    let buttonText = document.createElement('p')
+    let deliteHistory = document.createElement("button");
+    let buttonText = document.createElement("p");
 
     historyName.textContent = item.name;
     historySumm.textContent = item.summ;
-    buttonText.textContent = '-'
+    buttonText.textContent = "-";
 
-    deliteHistory.classList.add('transition-form__submit')
-    historyItem.classList.add('history-item')
-    buttonText.classList.add('sumbmit-text')
+    deliteHistory.classList.add("transition-form__submit");
+    historyItem.classList.add("history-item");
+    buttonText.classList.add("sumbmit-text");
 
-    deliteHistory.append(buttonText)
+    deliteHistory.dataset.id = item.id;
+
+    deliteHistory.append(buttonText);
 
     if (item.type == "income") {
       historyType.textContent = "получено";
@@ -83,6 +86,10 @@ function renderHistory(historyBox, transactions) {
   });
 }
 
+// function deleteHistory(){
+
+// }
+
 button.addEventListener("click", () => {
   let income = 0;
   let expense = 0;
@@ -96,7 +103,7 @@ button.addEventListener("click", () => {
 
   renderMoney(income, expense, totalSumm);
   renderHistory(historyBox, transactions);
-  
+
   console.log(transactions);
   console.log(`income ${income}`);
   console.log(`expense ${expense}`);
